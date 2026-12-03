@@ -125,40 +125,52 @@ export type Database = {
       }
       profiles: {
         Row: {
+          city: string | null
           company_name: string | null
           company_size: string | null
           created_at: string
+          equipment: string[]
           full_name: string | null
           id: string
           industry: string | null
           job_title: string | null
           onboarding_completed: boolean
           onboarding_step: number
+          phone: string | null
+          summary: string | null
           updated_at: string
         }
         ComputedFields: never
         Insert: {
+          city?: string | null
           company_name?: string | null
           company_size?: string | null
           created_at?: string
+          equipment?: string[]
           full_name?: string | null
           id: string
           industry?: string | null
           job_title?: string | null
           onboarding_completed?: boolean
           onboarding_step?: number
+          phone?: string | null
+          summary?: string | null
           updated_at?: string
         }
         Update: {
+          city?: string | null
           company_name?: string | null
           company_size?: string | null
           created_at?: string
+          equipment?: string[]
           full_name?: string | null
           id?: string
           industry?: string | null
           job_title?: string | null
           onboarding_completed?: boolean
           onboarding_step?: number
+          phone?: string | null
+          summary?: string | null
           updated_at?: string
         }
         Relationships: []

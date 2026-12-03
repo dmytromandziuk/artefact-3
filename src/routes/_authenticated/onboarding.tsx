@@ -3,9 +3,10 @@ import { createFileRoute, getRouteApi, useNavigate, Link } from "@tanstack/react
 import { useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
+import { supabase } from "@/integrations/supabase/client";
 import { getProfile, updateProfile } from "@/lib/profile.functions";
 import { EQUIPMENT } from "@/lib/constants";
-import { ArrowRight, Calculator, Check, CircuitBoard, Cpu, Laptop, Workflow } from "lucide-react";
+import { ArrowRight, Calculator, Check, CircuitBoard, Cpu, Laptop, LogOut, Workflow } from "lucide-react";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/_authenticated/onboarding")({
@@ -55,12 +56,19 @@ function Onboarding() {
 
   const save = useMutation({
     mutationFn: (patch: Parameters<typeof saveProfile>[0]["data"]) => saveProfile({ data: patch }),
-    onSuccess: async () => {
-      await qc.invalidateQueries({ queryKey: ["profile"] });
-      navigate({ to: "/dashboard" });
+    onSuccess: async (saved) => {
+      qc.setQueryData(["profile"], saved);
+      navigate({ to: "/dashboard", replace: true });
     },
     onError: (e) => toast.error(e instanceof Error ? e.message : "Could not save your profile."),
   });
+
+  async function handleSignOut() {
+    await qc.cancelQueries();
+    qc.clear();
+    await supabase.auth.signOut();
+    navigate({ to: "/auth", replace: true });
+  }
 
   function toggle(item: string) {
     setEquipment((cur) => (cur.includes(item) ? cur.filter((x) => x !== item) : [...cur, item]));
@@ -78,7 +86,12 @@ function Onboarding() {
     <div className="artefact-site min-h-screen bg-background text-foreground lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
       {/* What happens next */}
       <aside className="bg-navy px-6 py-10 text-inverse sm:px-10 lg:min-h-screen lg:px-12 lg:py-14">
-        <Link to="/" className="text-[22px] font-extrabold leading-none">ARTEFACT<span className="text-primary">.</span></Link>
+        <div className="flex items-center justify-between gap-4">
+          <Link to="/" className="text-[22px] font-extrabold leading-none">ARTEFACT<span className="text-primary">.</span></Link>
+          <button type="button" onClick={handleSignOut} className="inline-flex min-h-10 items-center gap-1.5 text-xs font-medium text-inverse/75 hover:text-inverse">
+            <LogOut className="h-3.5 w-3.5" /> Sign out
+          </button>
+        </div>
         <p className="mt-12 text-xs font-semibold uppercase text-cyan">What happens next</p>
         <h2 className="mt-3 text-2xl leading-tight sm:text-3xl">Four steps from your profile to your first day.</h2>
         <ol className="mt-10">

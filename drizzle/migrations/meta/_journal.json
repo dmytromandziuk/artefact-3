@@ -15,6 +15,13 @@
       "when": 1796293386138,
       "tag": "0001_restore_existing_candidate_profile_fields",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796299529686,
+      "tag": "0002_add_candidate_profile_columns",
+      "breakpoints": true
     }
   ]
 }

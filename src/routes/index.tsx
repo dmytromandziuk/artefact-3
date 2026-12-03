@@ -1,8 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, Check, Cloud, Code2, Cpu, Menu, Monitor, ShieldCheck, X, Compass } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
+import { supabase } from "@/integrations/supabase/client";
 import { pageHead } from "@/lib/page-head";
 import { CONTACT_EMAIL } from "@/lib/constants";
 import infrastructure from "@/assets/artefact-hero-infrastructure.jpg.asset.json";
@@ -32,6 +33,21 @@ function Brand({ inverse = false }: { inverse?: boolean }) {
 function Landing() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [selected, setSelected] = useState<(typeof services)[number] | null>(null);
+  const [signedIn, setSignedIn] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    supabase.auth.getSession().then(({ data }) => {
+      if (active) setSignedIn(Boolean(data.session));
+    });
+    const { data: sub } = supabase.auth.onAuthStateChange((_event, session) => {
+      if (active) setSignedIn(Boolean(session));
+    });
+    return () => { active = false; sub.subscription.unsubscribe(); };
+  }, []);
+
+  const authHref = signedIn ? "/dashboard" : "/auth";
+  const authLabel = signedIn ? "My Account" : "Sign In";
   return <div className="artefact-site bg-background text-foreground">
     <header className="relative z-20 border-b border-border bg-background">
       <div className="mx-auto flex h-[92px] max-w-7xl items-center justify-between gap-6 px-6 lg:px-12">
@@ -39,10 +55,10 @@ function Landing() {
         <nav aria-label="Main navigation" className="hidden items-center gap-8 text-[13px] font-semibold md:flex">
           <a className="nav-link" href="#services">Our services</a><a className="nav-link" href="#about">About us</a><a className="nav-link" href="#contact">Contact Us</a>
         </nav>
-        <Button asChild className="hidden h-11 rounded-sm px-5 md:inline-flex"><Link to="/auth">Sign In <ArrowUpRight /></Link></Button>
+        <Button asChild className="hidden h-11 rounded-sm px-5 md:inline-flex"><Link to={authHref}>{authLabel} <ArrowUpRight /></Link></Button>
         <Button variant="ghost" size="icon" className="md:hidden" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</Button>
       </div>
-      {menuOpen && <nav aria-label="Mobile navigation" className="absolute left-0 right-0 flex flex-col gap-1 border-b border-border bg-background p-5 shadow-lg md:hidden">{[["Our services", "#services"], ["About us", "#about"], ["Contact Us", "#contact"]].map(([label, href]) => <a key={label} href={href} className="py-3 text-sm font-semibold" onClick={() => setMenuOpen(false)}>{label}</a>)}<Button asChild className="mt-2"><Link to="/auth">Sign In <ArrowUpRight /></Link></Button></nav>}
+      {menuOpen && <nav aria-label="Mobile navigation" className="absolute left-0 right-0 flex flex-col gap-1 border-b border-border bg-background p-5 shadow-lg md:hidden">{[["Our services", "#services"], ["About us", "#about"], ["Contact Us", "#contact"]].map(([label, href]) => <a key={label} href={href} className="py-3 text-sm font-semibold" onClick={() => setMenuOpen(false)}>{label}</a>)}<Button asChild className="mt-2"><Link to={authHref}>{authLabel} <ArrowUpRight /></Link></Button></nav>}
     </header>
     <main>
       <section className="artefact-hero relative isolate overflow-hidden bg-navy text-inverse">
