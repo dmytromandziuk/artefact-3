@@ -9,12 +9,8 @@ export const Route = createFileRoute("/docs")({
       { property: "og:title", content: "Pulsecheck Docs — Getting started & remix guide" },
       { property: "og:description", content: "How Pulsecheck works, how to remix it, and what to expect from this template." },
       { property: "og:type", content: "article" },
-      { property: "og:url", content: "https://pulse-forward-health.lovable.app/docs" },
-      { property: "og:image", content: "https://pulse-forward-health.lovable.app/og-image.jpg" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: "https://pulse-forward-health.lovable.app/og-image.jpg" },
     ],
-    links: [{ rel: "canonical", href: "https://pulse-forward-health.lovable.app/docs" }],
 
   }),
   component: Docs,
@@ -63,7 +59,7 @@ function Docs() {
         <Section id="start" title="Getting started">
           <ul>
             <li><strong>Sign up</strong> with email + password or Google.</li>
-            <li>Complete the 3-step <strong>onboarding</strong> (you can skip and resume at any time).</li>
+            <li>Fill in your <strong>profile</strong> (you can skip it and come back later).</li>
             <li>Import a CSV, or pick <em>Explore with sample data</em> to see the dashboard populated instantly.</li>
             <li>Head to <strong>Dashboard</strong> for the at-a-glance view, or <strong>Accounts</strong> to add/edit rows manually.</li>
           </ul>

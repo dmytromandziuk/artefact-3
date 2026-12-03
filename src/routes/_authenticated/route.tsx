@@ -42,7 +42,7 @@ function AuthedLayout() {
   }
 
 
-  if (profile && !profile.onboarding_completed && !onOnboarding) {
+  if (!profile?.onboarding_completed && !onOnboarding) {
     return <Navigate to="/onboarding" replace />;
   }
   if (profile?.onboarding_completed && onOnboarding) {

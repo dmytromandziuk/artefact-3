@@ -14,12 +14,8 @@ export const Route = createFileRoute("/auth")({
       { property: "og:title", content: "Sign in to Pulsecheck" },
       { property: "og:description", content: "Track customer health scores, renewals and churn risk in one dashboard." },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://pulse-forward-health.lovable.app/auth" },
-      { property: "og:image", content: "https://pulse-forward-health.lovable.app/og-image.jpg" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: "https://pulse-forward-health.lovable.app/og-image.jpg" },
     ],
-    links: [{ rel: "canonical", href: "https://pulse-forward-health.lovable.app/auth" }],
   }),
   component: AuthPage,
 });

@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/page-head";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -8,7 +9,7 @@ import { INDUSTRIES, COMPANY_SIZES, JOB_TITLES } from "@/lib/constants";
 import { Save, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 
-export const Route = createFileRoute("/_authenticated/settings")({ component: Settings });
+export const Route = createFileRoute("/_authenticated/settings")({ head: () => pageHead("Settings — Pulsecheck workspace", "Manage your profile and private customer account workspace."), component: Settings });
 
 const TOOLS = [
   { name: "Salesforce", desc: "Sync accounts and opportunities" },

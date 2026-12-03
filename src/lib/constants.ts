@@ -23,6 +23,9 @@ export const JOB_TITLES = [
   "Other",
 ] as const;
 
+/** Technology and equipment a candidate can say they own. */
+export const EQUIPMENT = ["Computer", "Electronic Engineering", "Automation", "Calculation"] as const;
+
 export const SEGMENTS = ["Enterprise", "Mid-Market", "SMB"] as const;
 export const USAGE_LEVELS = ["High", "Medium", "Low"] as const;
 export const STATUSES = ["Healthy", "At Risk", "Critical"] as const;
@@ -41,3 +44,18 @@ export function formatCurrency(cents: number): string {
   if (dollars >= 1_000) return `$${(dollars / 1_000).toFixed(1)}K`;
   return `$${dollars.toFixed(0)}`;
 }
+
+/** Public contact address used by the homepage and the schedule page. */
+export const CONTACT_EMAIL = "dmytromandziuk000@gmail.com";
+
+/** Weekly hours when the team takes Google Meet conversations. `hours: null` means closed. */
+export const SCHEDULE_TIMEZONE = "Japan time (JST)";
+export const WEEKLY_SCHEDULE = [
+  { day: "Monday", hours: "9:00 – 18:00" },
+  { day: "Tuesday", hours: "9:00 – 18:00" },
+  { day: "Wednesday", hours: "9:00 – 18:00" },
+  { day: "Thursday", hours: "9:00 – 18:00" },
+  { day: "Friday", hours: "9:00 – 18:00" },
+  { day: "Saturday", hours: null },
+  { day: "Sunday", hours: null },
+] as const;

@@ -23,6 +23,10 @@ export type ProfileUpdate = {
   company_name?: string | null;
   industry?: string | null;
   company_size?: string | null;
+  phone?: string | null;
+  city?: string | null;
+  summary?: string | null;
+  equipment?: string[];
   onboarding_step?: number;
   onboarding_completed?: boolean;
 };

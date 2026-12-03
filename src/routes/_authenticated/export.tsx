@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/page-head";
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -5,7 +6,7 @@ import { listAccounts } from "@/lib/accounts.functions";
 import { Download } from "lucide-react";
 import Papa from "papaparse";
 
-export const Route = createFileRoute("/_authenticated/export")({ component: ExportPage });
+export const Route = createFileRoute("/_authenticated/export")({ head: () => pageHead("Export accounts — Pulsecheck workspace", "Download your private customer account data as CSV."), component: ExportPage });
 
 /**
  * Neutralises spreadsheet formula injection: a cell whose first character is

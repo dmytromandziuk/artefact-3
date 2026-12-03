@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796291099614,
+      "tag": "0000_add_candidate_profile_fields",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796293386138,
+      "tag": "0001_restore_existing_candidate_profile_fields",
+      "breakpoints": true
+    }
+  ]
+}

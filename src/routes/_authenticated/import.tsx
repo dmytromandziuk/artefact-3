@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/page-head";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import Papa from "papaparse";
@@ -7,7 +8,7 @@ import { bulkInsertAccounts } from "@/lib/accounts.functions";
 import { Download, Upload } from "lucide-react";
 import { toast } from "sonner";
 
-export const Route = createFileRoute("/_authenticated/import")({ component: ImportPage });
+export const Route = createFileRoute("/_authenticated/import")({ head: () => pageHead("Import accounts — Pulsecheck workspace", "Import customer accounts from a CSV file into your private workspace."), component: ImportPage });
 
 const CSV_TEMPLATE = "name,arr,plan_tier,csm,renewal_date,health_score,usage_level,support_tickets_30d,support_tickets_90d,nps,csat,last_contact_date,segment,notes\nAcme Corp,120000,Growth,Ana Ruiz,2026-06-15,72,High,2,7,45,4,2026-05-01,Mid-Market,Renewal on track\n";
 

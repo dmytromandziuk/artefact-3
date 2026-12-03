@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/page-head";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -7,6 +8,7 @@ import { formatCurrency } from "@/lib/constants";
 import { AlertTriangle, TrendingUp, Users, Calendar } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
+  head: () => pageHead("Dashboard — Pulsecheck workspace", "Review your private customer account health, risk, and upcoming renewals."), 
   component: Dashboard,
 });
 

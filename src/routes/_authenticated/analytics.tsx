@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/page-head";
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -5,7 +6,7 @@ import { listAccounts } from "@/lib/accounts.functions";
 import { formatCurrency } from "@/lib/constants";
 import { BarChart, Bar, PieChart, Pie, Cell, ResponsiveContainer, XAxis, YAxis, Tooltip, CartesianGrid } from "recharts";
 
-export const Route = createFileRoute("/_authenticated/analytics")({ component: Analytics });
+export const Route = createFileRoute("/_authenticated/analytics")({ head: () => pageHead("Analytics — Pulsecheck workspace", "Review customer health distribution, account status, and annual recurring revenue."), component: Analytics });
 
 function Analytics() {
   const fetchAccounts = useServerFn(listAccounts);

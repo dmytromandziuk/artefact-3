@@ -1,6 +1,7 @@
 import { z } from "zod";
 import {
   COMPANY_SIZES,
+  EQUIPMENT,
   INDUSTRIES,
   JOB_TITLES,
   SEGMENTS,
@@ -115,6 +116,17 @@ export const profileUpdateSchema = z.object({
   company_name: text(160),
   industry: oneOfOrNull(INDUSTRIES),
   company_size: oneOfOrNull(COMPANY_SIZES),
+  phone: text(40),
+  city: text(120),
+  summary: text(200),
+  // Only the known equipment names are kept, each at most once.
+  equipment: z
+    .any()
+    .transform((v): string[] => {
+      const picked = Array.isArray(v) ? v.map((x) => String(x).trim().toLowerCase()) : [];
+      return EQUIPMENT.filter((e) => picked.includes(e.toLowerCase()));
+    })
+    .optional(),
   onboarding_step: z.number().int().min(0).max(3).optional(),
   onboarding_completed: z.boolean().optional(),
 });
