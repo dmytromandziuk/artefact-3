@@ -6,7 +6,11 @@ import { useServerFn } from "@tanstack/react-start";
 import { supabase } from "@/integrations/supabase/client";
 import { getProfile, updateProfile } from "@/lib/profile.functions";
 import { EQUIPMENT } from "@/lib/constants";
-import { ArrowRight, Calculator, Check, CircuitBoard, Cpu, Laptop, LogOut, Workflow } from "lucide-react";
+import computerPhoto from "@/assets/equipment-computer.jpg.asset.json";
+import electronicsPhoto from "@/assets/equipment-electronics.jpg.asset.json";
+import automationPhoto from "@/assets/equipment-automation.jpg.asset.json";
+import calculationPhoto from "@/assets/equipment-calculation.jpg.asset.json";
+import { ArrowRight, Check, Cpu, LogOut } from "lucide-react";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/_authenticated/onboarding")({
@@ -23,11 +27,11 @@ const NEXT_STEPS = [
   ["Accept and log in", "If you are accepted, you accept the offer and sign in to your account to get started."],
 ] as const;
 
-const EQUIPMENT_INFO: Record<(typeof EQUIPMENT)[number], { icon: typeof Laptop; hint: string }> = {
-  Computer: { icon: Laptop, hint: "Desktop or laptop you work on" },
-  "Electronic Engineering": { icon: CircuitBoard, hint: "Tools for circuits and hardware" },
-  Automation: { icon: Workflow, hint: "Controllers, robotics, test rigs" },
-  Calculation: { icon: Calculator, hint: "Computing and measuring tools" },
+const EQUIPMENT_INFO: Record<(typeof EQUIPMENT)[number], { photo: string; alt: string; hint: string }> = {
+  Computer: { photo: computerPhoto.url, alt: "Silver laptop on a workbench", hint: "Desktop or laptop you work on" },
+  "Electronic Engineering": { photo: electronicsPhoto.url, alt: "Circuit board, oscilloscope and soldering tools", hint: "Tools for circuits and hardware" },
+  Automation: { photo: automationPhoto.url, alt: "Robotic arm and industrial controller", hint: "Controllers, robotics, test rigs" },
+  Calculation: { photo: calculationPhoto.url, alt: "Scientific calculator, caliper and multimeter", hint: "Computing and measuring tools" },
 };
 
 const SUMMARY_MAX = 200;
@@ -153,17 +157,19 @@ function Onboarding() {
               <p className="mt-1 text-xs text-muted-foreground">Choose everything that applies.</p>
               <div className="mt-3 grid gap-3 sm:grid-cols-2">
                 {EQUIPMENT.map((item) => {
-                  const { icon: Icon, hint } = EQUIPMENT_INFO[item];
+                  const { photo, alt, hint } = EQUIPMENT_INFO[item];
                   const on = equipment.includes(item);
                   return (
-                    <label key={item} className={`grid cursor-pointer grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-sm border p-4 transition-colors focus-within:ring-2 focus-within:ring-ring ${on ? "border-primary bg-primary/5" : "border-border hover:border-primary/50"}`}>
-                      <input type="checkbox" checked={on} onChange={() => toggle(item)} className="sr-only" />
-                      <Icon className={`h-5 w-5 shrink-0 ${on ? "text-primary" : "text-muted-foreground"}`} />
-                      <span className="min-w-0">
-                        <span className="block text-sm font-semibold">{item}</span>
-                        <span className="block text-xs text-muted-foreground">{hint}</span>
+                    <label key={item} className={`relative min-w-0 cursor-pointer overflow-hidden rounded-sm border transition-colors focus-within:ring-2 focus-within:ring-ring ${on ? "border-primary bg-primary/5" : "border-border hover:border-primary/50"}`}>
+                      <input type="checkbox" aria-label={item} checked={on} onChange={() => toggle(item)} className="sr-only" />
+                      <img src={photo} alt={alt} width={1536} height={1024} loading="lazy" className="aspect-[3/2] w-full object-cover" />
+                      <span className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 p-4">
+                        <span className="min-w-0">
+                          <span className="block text-sm font-semibold">{item}</span>
+                          <span className="mt-1 block text-xs text-muted-foreground">{hint}</span>
+                        </span>
+                        <span aria-hidden="true" className={`grid h-5 w-5 shrink-0 place-items-center rounded-full border ${on ? "border-primary bg-primary text-primary-foreground" : "border-border"}`}>{on && <Check className="h-3 w-3" />}</span>
                       </span>
-                      <span aria-hidden="true" className={`grid h-5 w-5 shrink-0 place-items-center rounded-full border ${on ? "border-primary bg-primary text-primary-foreground" : "border-border"}`}>{on && <Check className="h-3 w-3" />}</span>
                     </label>
                   );
                 })}
